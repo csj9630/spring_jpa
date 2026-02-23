@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+
+<th:block th:replace="~{fragments/all :: cdn}"></th:block>
+
+<style type="text/css">
+#wrap {
+	margin: 0px auto;
+	width: 1200px;
+	height: 1000px;
+}
+
+#header {
+	height: 150px;
+}
+
+#container {
+	height: 700px;
+}
+
+#footer {
+	height: 150px;
+}
+</style>
+
+<!--JS 실습 파트-->
+<script type="text/javascript">
+	$(function() {
+	});//document.ready
+</script>
+</head>
+<body>
+	<div id="wrap">
+		<div id="header" th:replace="~{fragments/all :: header(name,24)}"></div>
+		<div id="container">
+			<div>
+			<div th:text="${session.sessionName}"></div>
+			<div th:text="${session.sessionId}"></div>
+			
+			<div th:text="${session.loginData.name}"></div>
+			<div th:text="${session.loginData.id}"></div>
+			</div>	
+		
+			<h2>로그인</h2>
+			<form th:action="@{/loginProcess}" method="post">
+				<h2>로그인</h2>
+				<label>아이디</label> <input type="text" name="id">
+				<label>비밀번호</label> <input type="password" name="password">
+				 
+				 
+				 <input
+					type="submit" value="로그인" class="btn btn-info btn-sm">
+			</form>
+
+			<a th:href="@{/searchAllEmp}">전체사원 조회</a>
+			<form th:action="@{/searchAllEmp}" method="post">
+				<input type="radio" value="empno" naume="column">사원번호 <input
+					type="radio" value="ename" naume="column">사원번호 <input
+					type="radio" value="sal" naume="column">사원번호 <select
+					name="order">
+					<option value="asc">오름차순</option>
+					<option value="desc">내림차순</option>
+
+				</select> <input type="submit" value="검색" class="btn btn-info btn-sm">
+			</form>
+			<form th:action="@{/searchOneEmp}" method="post">
+				<h2>사원 정보 검색</h2>
+				<label>사원번호</label> <input type="text" name="empno"> <input
+					type="submit" value="사원검색" class="btn btn-info btn-sm">
+			</form>
+			<div>
+				<strong>사원정보 추가</strong>
+				<form th:action="@{/emp/addEmp}" method="post" id="empAddFrm">
+					<label>사원번호</label><input type="text" value="1972" name="empno" /><br />
+					<label>사원명</label> <input type="text" name="ename" value="mrkim" /><br />
+					<label>직무</label> <input type="text" name="job" value="박치기" /><br />
+					<label>연봉</label> <input type="text" name="sal" value="5000" /><br />
+					<label>보너스</label> <input type="text" name="comm" value="200" /><br />
+					<label>부서번호</label> <input type="text" name="deptno" value="10" /><br />
+					<input type="button" value="추가" class="btn btn-success btn-sm"
+						id="btnAdd" />
+				</form>
+			</div>
+		</div>
+		<!--container  -->
+		<div id="footer" th:replace="~{fragments/all :: footer}"></div>
+
+	</div>
+
+
+</body>
+</html>

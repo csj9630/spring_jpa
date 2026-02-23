@@ -1,0 +1,96 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Insert title here</title>
+
+    <th:block th:replace="~{fragments/all :: cdn}"></th:block>
+
+    <style type="text/css">
+      #wrap {
+        margin: 0px auto;
+        width: 1200px;
+        height: 1000px;
+      }
+      #header {
+        height: 150px;
+      }
+      #container {
+        height: 700px;
+      }
+      #footer {
+        height: 150px;
+      }
+    </style>
+
+    <!--JS 실습 파트-->
+    <script type="text/javascript">
+      $(function () {}); //document.ready
+    </script>
+  </head>
+  <body>
+    <div id="wrap">
+      <div id="header" th:replace="~{fragments/all :: header(name,24)}"></div>
+      <div id="container">
+        <h1>Spring MyBats</h1>
+
+        사원 조회<br />
+        <a th:href="@{/}">메인화면으로</a>
+
+        <p>조회결과</p>
+        <div>
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>번호</th>
+                <th>사원번호</th>
+                <th>사원명</th>
+                <th>직무</th>
+                <th>매니저번호</th>
+                <th>연봉</th>
+                <th>보너스</th>
+                <th>부서번호</th>
+                <th>입사일</th>
+              </tr>
+            </thead>
+            <tbody>
+              <th:block th:if="${empData.empty}">
+                <tr>
+                  <td colspan="9">사원정보 조회결과가 존재하지 않습니다.</td>
+                </tr>
+              </th:block>
+              <tr th:object="${empData}">
+                <td th:text="*{empno}"></td>
+                <td th:text="*{ename}"></td>
+                <td th:text="*{job}"></td>
+                <td th:text="*{mgr}"></td>
+                <td th:text="*{sal}"></td>
+                <td th:text="*{comm}"></td>
+                <td th:text="*{deptno}"></td>
+                <td th:text="*{#dates.format(hiredate,'MM-dd-yyyy EEEE')}"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+ <strong>사원정보 변경</strong>
+<form th:action="@{/addEmp}" method="post" id="empAddFrm" th: object="${ empData }">>
+<label>사원번호</label>
+<input type="text" name="empno" th:value="*{empno}" readonly="readonly"/><br>
+<label>사원명</label>
+<input type="text" name="ename" th:value="*{ename}"/><br>
+<label>직무</label>
+<input type="text" name="job" th:value="*{job}"/><br>
+<label>연봉</label>
+<input type="text" name="sal" th:value="*{sal}"/><br>
+<label>보너스</label>
+<input type="text" name="comm" th:value="*{comm}"/><br>
+<label>부서번호</label>
+<input type="text" name="deptno" th:value="*{deptno}"/><br>
+<input type="button" value="#" class="btn btn-sm btn-info" id="btnAdd"/>
+</form>
+      <!--container  -->
+      <div id="footer" th:replace="~{fragments/all :: footer}"></div>
+    </div>
+  </body>
+</html>

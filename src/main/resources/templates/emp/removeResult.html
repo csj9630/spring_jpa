@@ -1,0 +1,55 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Insert title here</title>
+
+    <th:block th:replace="~{fragments/all :: cdn}"></th:block>
+
+    <style type="text/css">
+      #wrap {
+        margin: 0px auto;
+        width: 1200px;
+        height: 1000px;
+      }
+      #header {
+        height: 150px;
+      }
+      #container {
+        height: 700px;
+      }
+      #footer {
+        height: 150px;
+      }
+    </style>
+
+    <!--JS 실습 파트-->
+    <script type="text/javascript">
+      $(function () {}); //document.ready
+    </script>
+  </head>
+  <body>
+    <div id="wrap">
+      <div id="header" th:replace="~{fragments/all :: header(name,24)}"></div>
+      <div id="container">
+        <h1>Spring MyBats</h1>
+
+        사원 삭제<br />
+        <a th:href="@{/}">메인화면으로</a>
+
+        <div>
+          <th:block th:if="${result}">
+            <div th:text="|${param.empno}번 사원정보를 삭제하였습니다.|"></div>
+          </th:block>
+          <th:block th:unless="${result}">
+            <div
+              th:text="|${param.empno}번 사원정보를 삭제할 수 없습니다.|"
+            ></div>
+          </th:block>
+        </div>
+      </div>
+      <!--container  -->
+      <div id="footer" th:replace="~{fragments/all :: footer}"></div>
+    </div>
+  </body>
+</html>

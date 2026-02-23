@@ -1,0 +1,54 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Insert title here</title>
+
+    <th:block th:replace="~{fragments/all :: cdn}"></th:block>
+
+    <style type="text/css">
+      #wrap {
+        margin: 0px auto;
+        width: 1200px;
+        height: 1000px;
+      }
+      #header {
+        height: 150px;
+      }
+      #container {
+        height: 700px;
+      }
+      #footer {
+        height: 150px;
+      }
+    </style>
+
+    <!--JS 실습 파트-->
+    <script type="text/javascript">
+      $(function () {
+        $("#btn").click(function () {
+          var deptno = $("#deptno").val();
+          if (deptno != "N/A") {
+            $("#frm").submit();
+          } //end if
+        }); //click
+
+        $("#btnAdd").click(function () {
+          console.log("add start");
+          $("#empAddFrm").submit();
+        }); //click
+      }); //document.ready
+    </script>
+  </head>
+  <body>
+    <div id="wrap">
+      <div id="header" th:replace="~{fragments/all :: header(name,24)}"></div>
+      <div id="container">
+        <h1><span th:text="${param.empno}"></span>번 사원정보를 추가할 수 없습니다하지 않습니다.</h1>
+               <a th:href="@{/}">메인화면으로</a>
+	</div>
+      <!--container  -->
+      <div id="footer" th:replace="~{fragments/all :: footer}"></div>
+    </div>
+  </body>
+</html>
